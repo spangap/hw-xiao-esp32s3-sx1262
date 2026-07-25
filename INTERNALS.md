@@ -1,4 +1,4 @@
-# hw-xiao-sx1262 — INTERNALS
+# hw-xiao-esp32s3-sx1262 — INTERNALS
 
 Maintainer reference for the Seeed XIAO ESP32S3 + Wio-SX1262 board HAL. For what
 the straddle is and how to build with it, read [README.md](README.md) first.

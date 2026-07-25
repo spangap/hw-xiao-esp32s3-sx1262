@@ -1,8 +1,8 @@
-# hw-xiao-sx1262 — board HAL straddle for the Seeed XIAO ESP32S3 + Wio-SX1262 kit.
+# hw-xiao-esp32s3-sx1262 — board HAL straddle for the Seeed XIAO ESP32S3 + Wio-SX1262 kit.
 #
 # A plain (non-buildable) board component: it doesn't decide what the device
 # DOES, it only makes the board usable by an app. The reticulous/reticulous
-# buildable adds it with `--with spangap/hw-xiao-sx1262` and inherits the
+# buildable adds it with `--with spangap/hw-xiao-esp32s3-sx1262` and inherits the
 # board's pin map, bring-up hook and hardware kconfig.
 #
 # Owns the board HAL (esp-idf/src/xiaosx1262.cpp: the LoRa CS park). app_main,
@@ -16,7 +16,7 @@
 # on-device UI, no GNSS, no SD card. This board adds nothing extra (no
 # spangap-lcd): it builds headless.
 schema_version: 1
-name: spangap/hw-xiao-sx1262
+name: spangap/hw-xiao-esp32s3-sx1262
 prefix: xiaosx1262
 firmware: esp-idf
 version: 0.0.0

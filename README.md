@@ -1,6 +1,6 @@
-# hw-xiao-sx1262 — Seeed XIAO ESP32S3 + Wio-SX1262 board HAL
+# hw-xiao-esp32s3-sx1262 — Seeed XIAO ESP32S3 + Wio-SX1262 board HAL
 
-**hw-xiao-sx1262** is the board-support straddle for the **Seeed XIAO ESP32S3 +
+**hw-xiao-esp32s3-sx1262** is the board-support straddle for the **Seeed XIAO ESP32S3 +
 Wio-SX1262 kit** — a thumb-sized ESP32-S3 LoRa mesh node built from a **XIAO
 ESP32S3** (ESP32-S3R8: 8 MB flash, 8 MB **octal** PSRAM) mated with a Seeed
 **Wio-SX1262** module over the kit's board-to-board (B2B) connector, carrying one
@@ -11,7 +11,7 @@ hardware tuning as Kconfig. Board reference:
 
 It is a **non-buildable** component — it decides nothing about what the device
 *does*. A buildable assembler (`reticulous/reticulous`) adds it and inherits the
-board: `spangap build reticulous/reticulous --with spangap/hw-xiao-sx1262`. The
+board: `spangap build reticulous/reticulous --with spangap/hw-xiao-esp32s3-sx1262`. The
 mesh stack, the IP/web platform, `app_main`, the partition layout, the update
 story and the browser SPA all come from the buildable and its other straddles —
 not from here.

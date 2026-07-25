@@ -1,4 +1,4 @@
-# hw-xiao-sx1262 board HAL — an ordinary spangap component (not a buildable).
+# hw-xiao-esp32s3-sx1262 board HAL — an ordinary spangap component (not a buildable).
 #
 # Compiles the Seeed XIAO ESP32S3 + Wio-SX1262 board code: the LoRa CS park
 # (xiaosx1262.cpp). No on-device UI.
