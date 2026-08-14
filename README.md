@@ -58,6 +58,26 @@ straddles ([iface-lora](../iface-lora), [spangap-core](../spangap-core),
 [spangap-net](../spangap-net), [rns](../rns)); this board only supplies the
 SX1262's pins (below) and the CS glue.
 
+## Board identity (`detect_hw`)
+
+`esp-idf/src/detect.cpp` answers one question about this board: it returns
+`"hw-xiao-esp32s3-sx1262"` when the hardware under the firmware is this board, and NULL when
+it is not. What it asks:
+
+8 **or** 16 MB flash — the Wio-SX1262 kit fits the base module and the Plus alike,
+so the size only rules out the 4 MB boards — then an SX1262 answering on the XIAO
+LoRa header. Passive reads only; no rail is driven.
+
+spangap-core calls it before the first `onStart()` — the last moment no bus is
+claimed — and **halts the device awake** when the answer disagrees with the board
+this image was built for, since every pin map here would then belong to someone
+else's hardware. The confirmed answer is published as `sys.hw` and announced on
+the console as `build: hw hw-xiao-esp32s3-sx1262`. flashmon's standalone detector carries a
+hand-kept copy of the same function, renamed `detect_hw_xiao_esp32s3_sx1262`, to identify a chip
+whose firmware is unknown; change one, change the other. See
+[spangap-core/docs/init.md](../spangap-core/docs/init.md) and
+[flashmon/docs/detect.md](../flashmon/docs/detect.md).
+
 ## Hardware & pin map
 
 Seeed **XIAO ESP32S3** module (8 MB flash, 8 MB **octal** PSRAM, selected via
