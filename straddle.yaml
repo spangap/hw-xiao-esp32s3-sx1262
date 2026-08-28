@@ -40,11 +40,13 @@ kconfig:
   # begins; /state then fills the rest of the real 8 MB chip. WITHOUT this the
   # floor defaults to the whole flash container, so `app` expands to fill all
   # 8 MB and NO /state partition exists (the device has nowhere to store user
-  # data). At a 4 MB floor the headless reticulous binary (~2.5 MB) fits the
-  # ~3.6 MB app slot below it with ~1.1 MB of margin, and /state gets the
-  # remaining 4 MB. Changing this relocates /state → existing devices
-  # factory-reset on the next boot, so warn users before bumping it.
-  - CONFIG_SPANGAP_MAX_FIRMWARE_KB=4096
+  # data). The 6 MB floor gives `app` ~5.2 MB (the floor less the 512 KB updater
+  # slot, the 64 KB app start and the `fixed` spanfs that carries the browser
+  # SPA) and leaves 2 MB for /state: a full build — rlpg, lxmf, nomad, rnsh, the
+  # SPA — links at ~3.2 MB, which does NOT fit the 3.2 MB slot a 4 MB floor
+  # yields. Changing this relocates /state → existing devices factory-reset on
+  # the next boot, so warn users before bumping it.
+  - CONFIG_SPANGAP_MAX_FIRMWARE_KB=6144
   - CONFIG_SPIRAM_MODE_OCT=y
   # One SX1262 LoRa modem on the XIAO's hardware-SPI bus (separate from the flash
   # bus). Pins per the Seeed XIAO ESP32S3 + Wio-SX1262 kit (routed over the B2B

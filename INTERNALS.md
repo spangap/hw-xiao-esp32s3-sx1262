@@ -33,11 +33,11 @@ ignored under `--with`. So the hardware profile lives entirely in
 fragments. Two groups:
 
 - **Memory** — `CONFIG_ESPTOOLPY_FLASHSIZE_8MB`, `CONFIG_SPIRAM_MODE_OCT`,
-  `CONFIG_SPANGAP_MAX_FIRMWARE_KB=4096`. These are values for symbols the
+  `CONFIG_SPANGAP_MAX_FIRMWARE_KB=6144`. These are values for symbols the
   platform/IDF own. The firmware floor keeps a `/state` partition alive on the
-  8 MB chip (see README's memory table): a 4 MB floor yields a ~3.6 MB `app`
-  slot (the ~2.5 MB binary links with ~1.1 MB free) and leaves 4 MB for
-  `/state`.
+  8 MB chip (see README's memory table): a 6 MB floor yields a ~5.2 MB `app`
+  slot — enough for a full build (rlpg, lxmf, nomad, rnsh, the browser SPA) at
+  ~3.2 MB — and leaves 2 MB for `/state`.
 - **LoRa** — the `CONFIG_LORA*` pins and radio flags, owned by
   [iface-lora](../iface-lora). This board only supplies values; it defines no
   new symbols.

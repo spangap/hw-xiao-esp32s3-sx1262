@@ -110,7 +110,7 @@ straddle / IDF:
 | Key | Value | Why |
 |---|---|---|
 | `CONFIG_ESPTOOLPY_FLASHSIZE_8MB` | `y` | 8 MB flash (ESP32-S3R8) |
-| `CONFIG_SPANGAP_MAX_FIRMWARE_KB` | `4096` | state floor at 4 MB: the ~2.5 MB reticulous binary fits the ~3.6 MB `app` slot below it with ~1.1 MB margin; `/state` fills the remaining 4 MB. Without it `app` eats all 8 MB — leaving **no `/state`** |
+| `CONFIG_SPANGAP_MAX_FIRMWARE_KB` | `6144` | state floor at 6 MB: a full reticulous binary (~3.2 MB) fits the ~5.2 MB `app` slot below it; `/state` fills the remaining 2 MB. Without it `app` eats all 8 MB — leaving **no `/state`** |
 | `CONFIG_SPIRAM_MODE_OCT` | `y` | the S3R8 carries 8 MB PSRAM in **octal** mode |
 
 Unlike the quad-PSRAM Heltec V4 / Nibble Zero, the platform's usual octal-PSRAM
