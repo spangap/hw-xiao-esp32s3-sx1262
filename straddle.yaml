@@ -42,7 +42,7 @@ kconfig:
   # 8 MB and NO /state partition exists (the device has nowhere to store user
   # data). The 6 MB floor gives `app` ~5.2 MB (the floor less the 512 KB updater
   # slot, the 64 KB app start and the `fixed` spanfs that carries the browser
-  # SPA) and leaves 2 MB for /state: a full build — rlpg, lxmf, nomad, rnsh, the
+  # SPA) and leaves 2 MB for /state: a full build — lxmproxy, lxmf, nomad, rnsh, the
   # SPA — links at ~3.2 MB, which does NOT fit the 3.2 MB slot a 4 MB floor
   # yields. Changing this relocates /state → existing devices factory-reset on
   # the next boot, so warn users before bumping it.

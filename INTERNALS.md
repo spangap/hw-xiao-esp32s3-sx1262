@@ -36,7 +36,7 @@ fragments. Two groups:
   `CONFIG_SPANGAP_MAX_FIRMWARE_KB=6144`. These are values for symbols the
   platform/IDF own. The firmware floor keeps a `/state` partition alive on the
   8 MB chip (see README's memory table): a 6 MB floor yields a ~5.2 MB `app`
-  slot — enough for a full build (rlpg, lxmf, nomad, rnsh, the browser SPA) at
+  slot — enough for a full build (lxmproxy, lxmf, nomad, rnsh, the browser SPA) at
   ~3.2 MB — and leaves 2 MB for `/state`.
 - **LoRa** — the `CONFIG_LORA*` pins and radio flags, owned by
   [iface-lora](../iface-lora). This board only supplies values; it defines no
