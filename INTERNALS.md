@@ -3,7 +3,7 @@
 Maintainer reference for the Seeed XIAO ESP32S3 + Wio-SX1262 board HAL. For what
 the straddle is and how to build with it, read [README.md](README.md) first.
 
-## 1. Bring-up: the CS park, and why it runs in the `start:` band
+## 1. Bring-up: the chip-select park, and why it runs in the `start:` band
 
 The only firmware this straddle owns is `XiaoSx1262Board::onStart`
 ([esp-idf/src/xiaosx1262.cpp](esp-idf/src/xiaosx1262.cpp)). It configures the
@@ -16,14 +16,14 @@ be parked before any SPI bus setup touches those pins. The dispatcher that calls
 it is generated into the `reticulous/reticulous` buildable from this straddle's
 `services:` declaration — there is no hand-written `app_main` here.
 
-The CS park is guarded by `#if defined(CONFIG_LORA0_CS_PIN)`, so the source still
+The chip-select park is guarded by `#if defined(CONFIG_LORA0_CS_PIN)`, so the source still
 compiles if the board is ever staged without `iface-lora` (the symbol is defined
 only when that straddle is in the build).
 
 Unlike the Heltec V4 there is **no** Vext-style peripheral power rail to bring
 up, and unlike the T-Deck the SX1262 is on its own SPI bus (not shared with the
 flash or an SD card), so there is no power sequencing and no shared-bus probe to
-race — the CS park is the whole of bring-up.
+race — the chip-select park is the whole of bring-up.
 
 ## 2. Everything else is Kconfig VALUES, not sources
 
