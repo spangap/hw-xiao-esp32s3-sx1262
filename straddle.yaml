@@ -13,8 +13,8 @@
 # The XIAO ESP32S3 (ESP32-S3R8: 8 MB flash, 8 MB *octal* PSRAM) mates with the
 # Seeed Wio-SX1262 module over its board-to-board (B2B) connector, which routes
 # one Semtech SX1262 to the XIAO's hardware-SPI header. First cut: LoRa only. No
-# on-device UI, no GNSS, no SD card. This board adds nothing extra (no
-# spangap-lcd): it builds headless.
+# on-device UI, no GNSS, no SD card. The radio is the only straddle this board
+# stages (no spangap-lcd): it builds headless.
 schema_version: 1
 name: spangap/hw-xiao-esp32s3-sx1262
 prefix: xiaosx1262
@@ -27,6 +27,15 @@ platforms: [idf]
 # is no on-device UI in this build.
 services:
   - { class: XiaoSx1262Board, header: xiaosx1262.h }
+# The one thing this board pulls in: the LoRa interface, because the Wio-SX1262
+# module is what makes this board a radio — and LoRaMon with it, which
+# iface-lora pulls in. The radio rides on the board the way a screen does, so a
+# buildable stays radio-agnostic and a board with no modem ships no LoRa
+# settings at all.
+additional_installs:
+  # Gated on rns, because it is a Reticulum interface: a buildable that is not a
+  # Reticulum node must not inherit the mesh from the board's modem.
+  - { install: reticulous/iface-lora, when: reticulous/rns }
 # Board VALUES, fed to the symbols other straddles / IDF DEFINE through the
 # collected staging/sdkconfig.spangap-fragments. A board straddle is non-
 # buildable, so its sdkconfig.defaults would be IGNORED — everything that
@@ -54,16 +63,21 @@ kconfig:
   # DIO2 as its own RF antenna switch and DIO3 supplies the 1.8 V TCXO; the kit
   # additionally gates the receive path with an external RX-enable GPIO (no
   # TX-enable — DIO2 handles the transmit side).
-  - CONFIG_LORA_COUNT=1
-  - CONFIG_LORA_SPI_HOST=2
-  - CONFIG_LORA_SCK_PIN=7
-  - CONFIG_LORA_MOSI_PIN=9
-  - CONFIG_LORA_MISO_PIN=8
-  - CONFIG_LORA0_CS_PIN=41
-  - CONFIG_LORA0_DIO1_PIN=39
-  - CONFIG_LORA0_BUSY_PIN=40
-  - CONFIG_LORA0_RST_PIN=42
-  - CONFIG_LORA0_TCXO_MV=1800
-  - CONFIG_LORA0_DIO2_RF_SWITCH=y
-  - CONFIG_LORA0_RFSW_RX_PIN=38
-  - CONFIG_LORA0_RADIO_SX1262=y
+  # Gated on iface-lora: the CONFIG_LORA_* symbols are DEFINED by that
+  # straddle's Kconfig, so applying these in a build without it would warn as
+  # unknown symbols.
+  - when: reticulous/iface-lora
+    set:
+      - CONFIG_LORA_COUNT=1
+      - CONFIG_LORA_SPI_HOST=2
+      - CONFIG_LORA_SCK_PIN=7
+      - CONFIG_LORA_MOSI_PIN=9
+      - CONFIG_LORA_MISO_PIN=8
+      - CONFIG_LORA0_CS_PIN=41
+      - CONFIG_LORA0_DIO1_PIN=39
+      - CONFIG_LORA0_BUSY_PIN=40
+      - CONFIG_LORA0_RST_PIN=42
+      - CONFIG_LORA0_TCXO_MV=1800
+      - CONFIG_LORA0_DIO2_RF_SWITCH=y
+      - CONFIG_LORA0_RFSW_RX_PIN=38
+      - CONFIG_LORA0_RADIO_SX1262=y
